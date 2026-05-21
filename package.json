@@ -1,0 +1,27 @@
+{
+  "name": "conqr-word-next",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "https": "local-ssl-proxy --source 3001 --target 3000"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "next": "16.2.6",
+    "office-js": "^0.1.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "local-ssl-proxy": "^2.0.5",
+    "tailwindcss": "^4"
+  }
+}
