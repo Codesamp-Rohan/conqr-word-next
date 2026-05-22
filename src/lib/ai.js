@@ -16,19 +16,37 @@ function getModel() {
   });
 }
 
-export async function generateText(prompt, text) {
+export async function generateText({ prompt, selectedText, documentText, messages }) {
   const model = getModel();
 
-  const finalPrompt = `
-You are an AI writing assistant inside Microsoft Word.
+  const conversation = messages
+    .map((msg) => `${msg.role.toUpperCase()}: ${msg.content}`)
+    .join('\n');
 
-User Instruction:
+  const finalPrompt = `
+You are Conqr AI, an intelligent AI assistant inside Microsoft Word.
+
+You help users:
+- write
+- edit
+- summarize
+- brainstorm
+- improve documents
+- answer questions about documents
+
+DOCUMENT CONTENT:
+${documentText}
+
+CURRENT SELECTION:
+${selectedText || 'No selection'}
+
+CHAT HISTORY:
+${conversation}
+
+USER REQUEST:
 ${prompt}
 
-Selected Text:
-${text}
-
-Return ONLY the improved text.
+Respond naturally and conversationally.
 `;
 
   const result = await model.generateContent(finalPrompt);
