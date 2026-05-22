@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: #fcc48c;
@@ -12,6 +12,10 @@
 
   --primary: #0c4160;
   --secondary: #f8e1c5;
+  --primary-light: #e9f1f0;
+  --secondary-light: #ffffff44;
+
+  --border: #0c4160;
 
   --text-black: #000000;
   --text-white: #ffffff;
@@ -51,9 +55,12 @@ body {
 }
 
 .primary-button {
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  border-radius: 1rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 8px;
+  color: var(--text-white);
+  border: none;
+  cursor: pointer;
   background-color: var(--primary);
 }
 
@@ -69,4 +76,18 @@ body {
   to {
     box-shadow: 0 0 12px rgba(0, 255, 0, 1);
   }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
 }
